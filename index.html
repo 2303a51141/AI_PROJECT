@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedReport Portal — Medical Report Management System</title>
+  <meta name="description" content="A clinical documentation portal for creating structured medical reports." />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-logo">M</div>
+        <div>
+          <span class="brand-name">MedReport</span>
+          <span class="brand-sub">Portal</span>
+        </div>
+      </div>
+      <nav class="main-nav">
+        <a href="#" class="active">Dashboard</a>
+        <a href="#form">Reports</a>
+        <a href="#">Patients</a>
+        <a href="#">Templates</a>
+      </nav>
+      <div class="header-actions">
+        <span class="badge badge-success">SECURE</span>
+        <div class="avatar">DR</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <p class="eyebrow">Clinical Documentation Platform</p>
+      <h1>Create Professional<br/>Medical Reports</h1>
+      <p class="hero-sub">
+        Structured, objective, and confidential documentation. Streamline patient management,
+        legal records, and provider communication in one place.
+      </p>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Reports Created</span>
+          <p class="stat-value">1,248</p>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Avg. Completion</span>
+          <p class="stat-value">4.2 min</p>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Active Patients</span>
+          <p class="stat-value">326</p>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">This Month</span>
+          <p class="stat-value">+18%</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MAIN FORM ===== -->
+  <main class="container main-content" id="form">
+
+    <!-- progress -->
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="step-text">Step 1 of 5</span>
+        <span id="percent-text">20% complete</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill" style="width:20%"></div>
+      </div>
+    </div>
+
+    <!-- tab buttons -->
+    <div class="tab-list" id="tab-list"></div>
+
+    <!-- form card -->
+    <div class="card">
+      <div class="card-header">
+        <h2 id="section-title">Administrative</h2>
+        <p id="section-desc">Patient & provider details</p>
+      </div>
+      <div class="card-body">
+        <form id="report-form">
+
+          <!-- Section 1: Administrative -->
+          <section data-section="admin" class="form-section active">
+            <h3 class="group-title">Patient Identification</h3>
+            <div class="grid-2">
+              <div class="field"><label>Full Name</label><input type="text" placeholder="e.g., John A. Smith" /></div>
+              <div class="field"><label>Date of Birth</label><input type="date" /></div>
+              <div class="field"><label>Gender</label>
+                <select><option value="">Select gender</option><option>Male</option><option>Female</option><option>Other</option></select>
+              </div>
+              <div class="field"><label>Medical Record Number</label><input type="text" placeholder="e.g., MRN-00012345" /></div>
+            </div>
+
+            <h3 class="group-title">Report Details</h3>
+            <div class="grid-2">
+              <div class="field"><label>Date Prepared</label><input type="date" /></div>
+              <div class="field"><label>Report Type</label>
+                <select><option value="">Select type</option><option>Diagnostic</option><option>Consultation</option><option>Discharge</option><option>Progress Note</option><option>Operative</option></select>
+              </div>
+            </div>
+
+            <h3 class="group-title">Provider Information</h3>
+            <div class="grid-2">
+              <div class="field"><label>Clinician Name</label><input type="text" placeholder="Dr. Jane Doe" /></div>
+              <div class="field"><label>Specialization</label><input type="text" placeholder="e.g., Internal Medicine" /></div>
+              <div class="field"><label>Contact Info</label><input type="text" placeholder="Phone or email" /></div>
+              <div class="field"><label>License Number</label><input type="text" placeholder="e.g., MD-123456" /></div>
+            </div>
+          </section>
+
+          <!-- Section 2: Patient History -->
+          <section data-section="history" class="form-section">
+            <div class="field"><label>Chief Complaint (CC)</label><input type="text" placeholder="Primary reason for the visit" /></div>
+            <div class="field"><label>History of Present Illness (HPI)</label><textarea rows="4" placeholder="Chronological narrative: onset, duration, severity..."></textarea></div>
+            <div class="field"><label>Past Medical History (PMH)</label><textarea rows="3" placeholder="Previous illnesses, surgeries, hospitalizations..."></textarea></div>
+            <div class="field"><label>Allergies</label><input type="text" placeholder="Drug, food, or environmental allergies" /></div>
+            <div class="field"><label>Current Medications</label><textarea rows="3" placeholder="Prescriptions, OTC drugs, dosages..."></textarea></div>
+            <div class="grid-2">
+              <div class="field"><label>Family History</label><textarea rows="3" placeholder="Hereditary diseases..."></textarea></div>
+              <div class="field"><label>Social History</label><textarea rows="3" placeholder="Smoking, alcohol, occupation..."></textarea></div>
+            </div>
+          </section>
+
+          <!-- Section 3: Clinical -->
+          <section data-section="clinical" class="form-section">
+            <h3 class="group-title">Vital Signs</h3>
+            <div class="grid-4">
+              <div class="field"><label>Blood Pressure</label><input type="text" placeholder="120/80 mmHg" /></div>
+              <div class="field"><label>Temperature</label><input type="text" placeholder="98.6 °F" /></div>
+              <div class="field"><label>Heart Rate</label><input type="text" placeholder="72 bpm" /></div>
+              <div class="field"><label>Respiration</label><input type="text" placeholder="16/min" /></div>
+            </div>
+            <div class="field"><label>Physical Examination Findings</label><textarea rows="5" placeholder="Head-to-toe or focused exam findings..."></textarea></div>
+            <div class="field"><label>Investigations / Lab Results</label><textarea rows="3" placeholder="Blood work, urine tests..."></textarea></div>
+            <div class="field"><label>Diagnostic Imaging Reports</label><textarea rows="3" placeholder="X-ray, MRI, CT scan, ultrasound..."></textarea></div>
+          </section>
+
+          <!-- Section 4: Assessment -->
+          <section data-section="assessment" class="form-section">
+            <div class="field"><label>Diagnosis / Clinical Impression</label><textarea rows="3" placeholder="Provisional and final diagnoses..."></textarea></div>
+            <div class="field"><label>ICD-10 Codes</label><input type="text" placeholder="e.g., J06.9, E11.9" /></div>
+            <div class="field"><label>Management Plan</label><textarea rows="4" placeholder="Recommended treatments, therapies, referrals..."></textarea></div>
+            <div class="field"><label>Follow-Up Instructions</label><textarea rows="3" placeholder="Future appointments, monitoring..."></textarea></div>
+          </section>
+
+          <!-- Section 5: Legal -->
+          <section data-section="legal" class="form-section">
+            <div class="grid-2">
+              <div class="field"><label>Clinician Signature</label><input type="text" placeholder="Type full name as digital signature" /></div>
+              <div class="field"><label>Date Signed</label><input type="date" /></div>
+            </div>
+            <label class="checkbox-row">
+              <input type="checkbox" />
+              <span>I confirm that the information in this report is accurate and complete to the best of my professional knowledge.</span>
+            </label>
+            <div class="notice">
+              <strong>Confidentiality Notice</strong>
+              <p>This medical report contains Protected Health Information (PHI) and is intended solely for the use of the authorized recipient(s). Unauthorized disclosure, copying, or distribution is prohibited.</p>
+            </div>
+          </section>
+
+        </form>
+      </div>
+    </div>
+
+    <!-- Action buttons -->
+    <div class="actions">
+      <button type="button" class="btn btn-outline" id="prev-btn" disabled>&larr; Previous</button>
+      <div class="actions-right">
+        <button type="button" class="btn btn-ghost" id="save-btn">Save Draft</button>
+        <button type="button" class="btn btn-ghost" onclick="window.print()">Print</button>
+        <button type="button" class="btn btn-primary" id="next-btn">Next Section &rarr;</button>
+      </div>
+    </div>
+
+    <!-- trust -->
+    <div class="trust-bar">
+      <span>Confidential</span>
+      <span>•</span>
+      <span>Encrypted Storage</span>
+      <span>•</span>
+      <span>Audit Trail</span>
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> MedReport Portal. Built as a student academic project.</p>
+    </div>
+  </footer>
+
+  <!-- toast -->
+  <div id="toast" class="toast"></div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
